@@ -21,5 +21,9 @@ jobs:
         bundler-cache: true
     - name: Install dependencies
       run: bin/setup
+    - name: Run herb analyze
+      run: bundle exec herb analyze app
+    - name: Run herb lint
+      run: bundle exec herb lint app
     - name: Run tests
       run: bundle exec rake

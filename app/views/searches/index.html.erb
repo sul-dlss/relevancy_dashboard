@@ -11,7 +11,7 @@
   </div>
 <% end %>
 
-<%= render 'dashboard' if @searches.current_page == 1 %>
+<%= render 'dashboard', searches: @searches if @searches.current_page == 1 %>
 
 <table class="table table-striped">
   <thead class="thead-light">

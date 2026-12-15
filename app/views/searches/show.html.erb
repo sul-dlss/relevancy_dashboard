@@ -9,6 +9,7 @@
 <p>
   <strong>Query params:</strong>
   <%= render_query_params @search.params %>
+</p>
 
   <table class="table table-striped">
     <thead class="thead-light">
@@ -27,7 +28,7 @@
           <% @search.search_results.each do |res| %>
             <th>
               Docs numFound: <%= res.num_found %> /
-              maxScore: <%= res.max_score %> <br />
+              maxScore: <%= res.max_score %> <br>
               <%= link_to 'Explain', res.explain_url, class: 'btn btn-info' %>
 
               <div class="input-group mb-3 explain-other">
@@ -50,7 +51,7 @@
             <div>
             <% if doc['id'] %>
               <%= index + 1 %>.
-              <%= link_to doc['id'], "https://searchworks.stanford.edu/view/#{doc['id']}" %>: <%= "#{doc['title_display'] || doc['title_245a_display']}" %>
+              <%= link_to doc['id'], "https://searchworks.stanford.edu/view/#{doc['id']}" %>: <%= doc['title_display'] || doc['title_245a_display'] %>
               <%= button_tag doc['score']&.round(0),  class: 'btn btn-outline-secondary btn-sm', data: { toggle: 'popover', placement: 'bottom', trigger: 'click', html: true, title: doc['score'], ajax_content: search_explain_path(@search, doc['search_result'], doc['id']) } %>
             <% end %>
             </div>
@@ -63,7 +64,6 @@
       </tr>
     <% end %>
   </table>
-</p>
 <%= link_to 'Refresh', refresh_search_path(@search) %> |
 <%= link_to 'Edit', edit_search_path(@search) %> |
 <%= link_to 'Back', searches_path %>
