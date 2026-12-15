@@ -151,6 +151,9 @@ GEM
     ffi (1.17.4-x86_64-linux-gnu)
     globalid (1.4.0)
       activesupport (>= 6.1)
+    herb (0.11.3-arm64-darwin)
+    herb (0.11.3-x86_64-darwin)
+    herb (0.11.3-x86_64-linux-gnu)
     honeybadger (6.10.3)
       logger
       ostruct
@@ -433,6 +436,7 @@ DEPENDENCIES
   cssbundling-rails (~> 1.1)
   debug
   dlss-capistrano
+  herb (~> 0.10)
   honeybadger
   http
   jbuilder (~> 2.12)
